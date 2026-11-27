@@ -86,11 +86,7 @@ title: ""
   <div class="section-title">Appointment</div>
   <div class="info-item">
     <span class="info-year">Aug. 2026-present</span>
-    <span class="info-content">AI Fellow (AI Assistant Professor), Center for AI and Natural Sciences, Korea Institute for Advanced Study</span>
-  </div>
-  <div class="info-item">
-    <span class="info-year">May 2026-Aug. 2026</span>
-    <span class="info-content">Visiting Research Fellow, Biomedical Mathematics Group, Institute for Basic Science</span>
+    <span class="info-content">AI Fellow, Center for AI and Natural Sciences, Korea Institute for Advanced Study</span>
   </div>
   <div class="info-item">
     <span class="info-year">Aug. 2023-May 2026</span>
