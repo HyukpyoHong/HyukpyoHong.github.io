@@ -58,35 +58,15 @@ def clean(val):
     v = str(val).strip()
     return v if v else None
 
-def date_key(value):
-    """Sort ISO dates, terms, and date ranges by their starting date."""
-    value = clean_date(value) or ''
-    year = re.search(r'\b(\d{4})\b', value)
-    if not year:
-        return (0, 0, 0)
-    iso = re.match(r'(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?', value)
-    if iso:
-        return (int(iso[1]), int(iso[2] or 0), int(iso[3] or 0))
-    months = {'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5,
-              'jun': 6, 'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10,
-              'nov': 11, 'dec': 12, 'spring': 3, 'summer': 6,
-              'fall': 9, 'autumn': 9, 'winter': 1}
-    prefix = value[:year.start()].lower()
-    month = next((number for name, number in months.items()
-                  if re.search(r'\b' + name, prefix)), 0)
-    return (int(year[1]), month, 0)
-
-
 def newest_first(tab_name, rows):
-    # Papers have no reliable full date; appending rows defines their order.
-    if tab_name == 'papers':
-        return list(reversed(rows))
-    fields = {'talks': 'date', 'teaching_courses': 'term',
-              'teaching_mentoring': 'period', 'awards': 'year',
-              'grants': 'period', 'service_academic': 'date',
-              'service_outreach': 'date', 'news': 'date', 'press': 'date'}
-    field = fields.get(tab_name)
-    return sorted(rows, key=lambda row: date_key(row.get(field)), reverse=True) if field else rows
+    """The user appends newer entries below older ones in every sheet tab."""
+    if tab_name == 'awards':
+        # This tab is still newest-first; use its year without changing the sheet.
+        def award_year(row):
+            match = re.search(r'\d{4}', str(row.get('year', '')))
+            return int(match[0]) if match else 0
+        return sorted(rows, key=award_year, reverse=True)
+    return list(reversed(rows))
 
 
 def validated_sheet(tab_name):

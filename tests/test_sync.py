@@ -14,17 +14,20 @@ class DisplayOrderTests(unittest.TestCase):
         self.assertEqual([r['title'] for r in sync.newest_first('papers', rows)], ['newer', 'older'])
         self.assertEqual(rows[0]['title'], 'older')
 
-    def test_talk_dates_not_row_order(self):
-        rows = [{'date': d} for d in ['y2026-12-22y', 'y2026-11-05y', 'y2026-11-16y']]
-        self.assertEqual([r['date'] for r in sync.newest_first('talks', rows)],
-                         ['y2026-12-22y', 'y2026-11-16y', 'y2026-11-05y'])
+    def test_all_tabs_follow_rows_even_when_dates_disagree(self):
+        for tab in ('papers', 'talks', 'news', 'teaching_courses',
+                    'teaching_mentoring', 'grants', 'service_academic',
+                    'service_peer_review', 'service_outreach', 'press'):
+            with self.subTest(tab=tab):
+                rows = [{'date': '2027-01-01', 'id': 'first'},
+                        {'date': '2026-01-01', 'id': 'last'}]
+                self.assertEqual([r['id'] for r in sync.newest_first(tab, rows)], ['last', 'first'])
+                self.assertEqual(rows[0]['id'], 'first')
 
-    def test_terms_ranges_and_stable_ties(self):
-        self.assertGreater(sync.date_key('Fall 2025'), sync.date_key('Spring 2025'))
-        self.assertGreater(sync.date_key('Jun. 2024 – present'), sync.date_key('Jun. 2023 – Mar. 2025'))
-        self.assertEqual(sync.date_key('2019–2023'), (2019, 0, 0))
-        rows = [{'year': '2025', 'title': 'a'}, {'year': '2025', 'title': 'b'}]
-        self.assertEqual(sync.newest_first('awards', rows), rows)
+    def test_awards_newest_first_regardless_of_sheet_direction(self):
+        rows = [{'year': '2025', 'title': 'a'}, {'year': '2025', 'title': 'b'},
+                {'year': '2013–2017', 'title': 'c'}, {'year': '2026', 'title': 'd'}]
+        self.assertEqual([r['title'] for r in sync.newest_first('awards', rows)], ['d', 'a', 'b', 'c'])
 
     def test_visibility_flags_and_private_scratch_rows(self):
         rows = [dict(cv='false', web='false'),

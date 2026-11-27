@@ -64,6 +64,23 @@ title: ""
   </div>-->
 </div>
 
+<!-- NEWS -->
+<div class="section">
+  <div class="section-title">News</div>
+  <ol class="news-list numbered-list">
+    {% for item in site.data.news %}
+    <li>
+      <span class="item-number">{{ forloop.index }}.</span>
+      <span class="news-date">{{ item.date }}</span>
+      <span class="news-content">
+        {{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}
+        {% if item.url %}<a href="{{ item.url }}" target="_blank">[link]</a>{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+
 <!-- APPOINTMENT -->
 <div class="section">
   <div class="section-title">Appointment</div>
@@ -94,18 +111,16 @@ title: ""
   </div>
 </div>
 
-<!-- NEWS -->
+<!-- HONORS AND AWARDS -->
 <div class="section">
-  <div class="section-title">News</div>
-  <ul class="news-list">
-    {% for item in site.data.news %}
-    <li>
-      <span class="news-date">{{ item.date }}</span>
-      <span class="news-content">
-        {{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}
-        {% if item.url %}<a href="{{ item.url }}" target="_blank">[link]</a>{% endif %}
-      </span>
-    </li>
-    {% endfor %}
-  </ul>
+  <div class="section-title">Honors and Awards</div>
+  {% assign visible_awards = site.data.awards | where_exp: "award", "award.web != 'FALSE'" %}
+  {% for award in visible_awards %}
+  <div class="info-item">
+    <span class="info-year">{{ award.year | escape }}</span>
+    <span class="info-content">
+      {% if award.url %}<a href="{{ award.url | escape }}" target="_blank">{{ award.title | escape }}</a>{% else %}{{ award.title | escape }}{% endif %}{% if award.org %}, {{ award.org | escape }}{% endif %}
+    </span>
+  </div>
+  {% endfor %}
 </div>

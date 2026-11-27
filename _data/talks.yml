@@ -1,6 +1,13 @@
 invited:
 - cv: "TRUE"
   web: "TRUE"
+  date: "2027-01-12"
+  event: "Tutorials on Mathematical Biology in the AI Era"
+  location: "Daejeon, Korea"
+  title: "Using LLMs to Streamline a Researcher’s Workday: From Routine Tasks to Research"
+  url: "https://www.mathbio-winterschool2027.com/"
+- cv: "TRUE"
+  web: "TRUE"
   date: "2026-12-22"
   event: "ibs BIMAG Biomedical Mathematics Seminar"
   location: "Daejeon, Korea"

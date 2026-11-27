@@ -4,14 +4,14 @@ service:
   note: "Hosted Zoom sessions for the Asia time zone."
   cv: "TRUE"
 peer_review:
-- "PLoS Computational Biology"
-- "Acta Biotheoretica"
-- "Stat"
-- "PCI Math Comp Biol"
-- "Frontiers in Public Health"
-- "Bulletin of Mathematical Biology"
-- "Frontiers in Systems Biology"
 - "Scientific Reports"
+- "Frontiers in Systems Biology"
+- "Bulletin of Mathematical Biology"
+- "Frontiers in Public Health"
+- "PCI Math Comp Biol"
+- "Stat"
+- "Acta Biotheoretica"
+- "PLoS Computational Biology"
 outreach:
 - date: "2027-01-12"
   title: "MathBio Winter School 2027: Tutorials on Mathematical Biology in the AI\
