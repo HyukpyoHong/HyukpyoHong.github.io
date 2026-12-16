@@ -36,8 +36,11 @@ published:
   title: "Finding Koopman Invariant Subspaces via Personalized PageRank"
   authors: "**Hyukpyo Hong**†, Matthew Colbrook, Qin Li[*], Hanbaek Lyu[*]"
   year: "2026"
-  venue: "Accepted to NeurIPS 2026"
+  venue: "NeurIPS 2026"
   url_arxiv: "https://doi.org/10.48550/arXiv.2605.24666"
+  other_link:
+    label: "Open Review"
+    url: "https://openreview.net/forum?id=e6Buij6ykm#discussion"
 - cv: "TRUE"
   web: "TRUE"
   title: "A history-dependent approach for accurate initial condition estimation in\
