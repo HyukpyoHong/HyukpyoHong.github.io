@@ -13,9 +13,12 @@ preprints:
   type: "prep"
 - cv: "TRUE"
   web: "TRUE"
-  title: "Non-autonomous dynamics learning via Koopman-based Neural Networks"
-  authors: "Geonhee Ryu†, **Hyukpyo Hong**[*], Daewook Kim[*]"
-  type: "prep"
+  title: "Identifying non-autonomous dynamics via hierarchical Koopman representations:\
+    \ Dynamical reorganization during sleep-state transitions"
+  authors: "Geonhee Ryu†, Hyunmin Lee, Hiromasa Funato, Masashi Yanagisawa, Staci\
+    \ J. Kim, **Hyukpyo Hong**[*], Daewook Kim[*]"
+  type: "submitted"
+  url_arxiv: "https://doi.org/10.48550/arXiv.2612.23696"
 - cv: "TRUE"
   web: "TRUE"
   title: "LEAN-GAP: A Dataset of Formalized Graduate Algebra Problems"
