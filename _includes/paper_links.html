@@ -1,0 +1,5 @@
+{% if include.paper.url_arxiv %}<a href="{{ include.paper.url_arxiv | escape }}" target="_blank" rel="noopener" class="badge badge-arxiv">arXiv</a>{% endif %}
+{% if include.paper.url_biorxiv %}<a href="{{ include.paper.url_biorxiv | escape }}" target="_blank" rel="noopener" class="badge badge-arxiv">bioRxiv</a>{% endif %}
+{% if include.paper.url_medrxiv %}<a href="{{ include.paper.url_medrxiv | escape }}" target="_blank" rel="noopener" class="badge badge-arxiv">medRxiv</a>{% endif %}
+{% if include.journal_label and include.paper.url_journal %}<a href="{{ include.paper.url_journal | escape }}" target="_blank" rel="noopener" class="badge badge-journal">{{ include.journal_label }}</a>{% endif %}
+{% if include.paper.other_link %}<a href="{{ include.paper.other_link.url | escape }}" target="_blank" rel="noopener" class="badge badge-other">{{ include.paper.other_link.label | escape }}</a>{% endif %}

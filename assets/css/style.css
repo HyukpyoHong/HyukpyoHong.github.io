@@ -188,8 +188,15 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 2.5rem 1.5rem 4rem;
 a.badge { cursor: pointer; transition: opacity 0.15s; }
 a.badge:hover { opacity: 0.8; text-decoration: none; }
 .badge-preprint { background: #f0f0ee; color: #555; border: 1px solid #ccc; }
-.badge-arxiv { background: rgba(179,27,27,0.75); color: #fff; border: 1px solid rgba(179,27,27,0.5); }
-.badge-journal { background: rgba(46,107,79,0.72); color: #fff; border: 1px solid rgba(46,107,79,0.5); }
+.paper-item .title .badge-arxiv { background: #ffdbb5; color: #713a0d; border: 1px solid #edb47c; }
+.paper-item .title .badge-journal { background: #c9f2d8; color: #165b37; border: 1px solid #8bd5a8; }
+.paper-item .title .badge-other {
+  background: #c6eaff; color: #144e70; border: 1px solid #8bc9ed;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.paper-item .title a:is(.badge-arxiv, .badge-journal, .badge-other):hover {
+  opacity: 1; text-decoration: underline;
+}
 .badge-pub { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
 
 /* ===== TALKS ===== */

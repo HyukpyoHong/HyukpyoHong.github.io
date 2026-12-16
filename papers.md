@@ -63,8 +63,7 @@ title: Papers & Talks
       <div class="authors">{{ display_authors }}</div>
       <div class="title">
         {{ paper.title }}
-        {% if paper.url_arxiv %}<a href="{{ paper.url_arxiv }}" target="_blank" class="badge badge-arxiv">arXiv</a>{% endif %}
-        {% if paper.url_biorxiv %}<a href="{{ paper.url_biorxiv }}" target="_blank" class="badge badge-arxiv">bioRxiv</a>{% endif %}
+        {% include paper_links.html paper=paper %}
         {% if paper.type == 'review' %}
           <span class="badge badge-preprint">Under Review</span>
         {% elsif paper.type == 'submitted' %}
@@ -86,10 +85,7 @@ title: Papers & Talks
       <div class="authors">{{ display_authors }}</div>
       <div class="title">
         <em>{{ paper.title }}</em>
-        {% if paper.url_arxiv %}<a href="{{ paper.url_arxiv }}" target="_blank" class="badge badge-arxiv">arXiv</a>{% endif %}
-        {% if paper.url_biorxiv %}<a href="{{ paper.url_biorxiv }}" target="_blank" class="badge badge-arxiv">bioRxiv</a>{% endif %}
-        {% if paper.url_medrxiv %}<a href="{{ paper.url_medrxiv }}" target="_blank" class="badge badge-arxiv">medRxiv</a>{% endif %}
-        {% if paper.url_journal %}<a href="{{ paper.url_journal }}" target="_blank" class="badge badge-journal">Journal</a>{% endif %}
+        {% include paper_links.html paper=paper journal_label="Journal" %}
       </div>
       <div class="venue"><em>{{ paper.venue }}</em>, {{ paper.year }}</div>
     </li>
@@ -107,7 +103,7 @@ title: Papers & Talks
       <div class="authors">{{ display_authors }}</div>
       <div class="title">
         <em>{{ chapter.title }}</em>
-        {% if chapter.url_journal %}<a href="{{ chapter.url_journal }}" target="_blank" class="badge badge-journal">Link</a>{% endif %}
+        {% include paper_links.html paper=chapter journal_label="Link" %}
       </div>
       <div class="venue">{{ chapter.venue }}</div>
     </li>

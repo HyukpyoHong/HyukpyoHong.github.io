@@ -17,6 +17,7 @@ import ssl
 import subprocess
 import tempfile
 import urllib.request
+from urllib.parse import urlsplit
 from pathlib import Path
 
 # ── Configuration ─────────────────────────────────────────────
@@ -69,6 +70,31 @@ def newest_first(tab_name, rows):
     return list(reversed(rows))
 
 
+def parse_paper_link(value, row_number):
+    """Read a single [label] URL, allowing the https:// prefix to be omitted."""
+    error = RuntimeError(
+        f"Sheet 'papers', row {row_number}: invalid url_others. "
+        "Expected [label] example.com/path or [label] https://example.com/path."
+    )
+    match = re.fullmatch(r'\[([^\[\]\r\n]+)\]\s*(\S+)', value)
+    if not match or not match[1].strip():
+        raise error
+    url = match[2]
+    if not re.match(r'https?://', url, re.IGNORECASE):
+        url = 'https://' + url
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname or ''
+        # Accessing port checks that an explicit port is numeric and in range.
+        parts.port
+    except ValueError as exc:
+        raise error from exc
+    if (parts.username is not None or '\\' in url or '.' not in host
+            or not all(re.fullmatch(r'[\w-]+', part) for part in host.split('.'))):
+        raise error
+    return {'label': match[1].strip(), 'url': url}
+
+
 def validated_sheet(tab_name):
     """Validate nonempty CSV rows before building YAML; row 1 is the header."""
     sections = {
@@ -116,6 +142,12 @@ def validated_sheet(tab_name):
                 f"Sheet '{tab_name}', row {row_number}: missing required field(s): "
                 f"{', '.join(missing)}."
             )
+        if tab_name == 'papers':
+            link = clean(row.get('url_others'))
+            if link and row.get('web') != 'FALSE':
+                row['other_link'] = parse_paper_link(link, row_number)
+            else:
+                row.pop('other_link', None)
         validated.append(row)
     return newest_first(tab_name, validated)
 
@@ -181,6 +213,8 @@ def build_papers():
             v = clean(r.get(key))
             if v:
                 entry[key] = v
+        if r.get('other_link'):
+            entry['other_link'] = r['other_link']
 
         if section == 'preprints':
             preprints.append(entry)
