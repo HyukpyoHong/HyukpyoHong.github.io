@@ -7,7 +7,7 @@ title: ""
 <div class="profile-grid">
   <div>
     <div class="profile-photo-placeholder" id="photo-placeholder">HH</div>
-    <img src="{{ '/images/HH_profile_crop.jpg' | relative_url }}" alt="Hyukpyo Hong"
+    <img src="{{ '/images/HH_profile.jpg' | relative_url }}" alt="Hyukpyo Hong"
          class="profile-photo" id="profile-img" style="display:none"
          onerror="this.style.display='none';document.getElementById('photo-placeholder').style.display='flex';"
          onload="this.style.display='block';document.getElementById('photo-placeholder').style.display='none';" />
